@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Scan and Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history, so the secret scan sees every commit, not just the
+          # latest files.
+          fetch-depth: 0
+
+      # Scans the repository and its Git history for secrets, then checks the
+      # knowledge in okf/, with its D2 and Mermaid diagrams. Fails on a secret
+      # or an OKF error; warnings don't fail. Annotates each finding on its file
+      # and line, and lists them in the job summary.
+      # https://github.com/okforest/validate-action
+      - name: OKForest Validate
+        uses: okforest/validate-action@v2
+        with:
+          path: okf

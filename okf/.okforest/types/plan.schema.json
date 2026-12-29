@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plan",
+  "description": "Something I want to do: a trip, a project, a goal.",
+  "type": "object",
+  "properties": {
+    "x-when": {
+      "type": "string",
+      "description": "When, as exactly as I know it, e.g. June, or 2027-06-12 to 2027-06-19."
+    },
+    "x-state": {
+      "enum": [
+        "idea",
+        "planned",
+        "underway",
+        "done",
+        "dropped"
+      ],
+      "description": "How far along it is."
+    }
+  },
+  "propertyNames": {
+    "not": {
+      "pattern": "(password|passwd|secret|token|(^|[_-])pin($|[_-])|api[_-]?key|private[_-]?key|account[_-]?number|card[_-]?number|routing|passport|ssn|social[_-]?security)"
+    }
+  }
+}

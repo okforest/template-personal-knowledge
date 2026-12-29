@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Person",
+  "description": "Someone in my life: family, a friend, a doctor, a plumber.",
+  "type": "object",
+  "properties": {
+    "x-relationship": {
+      "type": "string",
+      "description": "How I know them, e.g. sister, neighbor, or dentist."
+    },
+    "x-phone": {
+      "type": "string",
+      "description": "Their phone number."
+    },
+    "x-email": {
+      "type": "string",
+      "description": "Their email address."
+    },
+    "x-address": {
+      "type": "string",
+      "description": "Where they live or work."
+    },
+    "x-birthday": {
+      "type": "string",
+      "pattern": "^(\\d{4}-)?(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "description": "Their birthday: a date (1960-04-23), or a month and day (04-23)."
+    }
+  },
+  "propertyNames": {
+    "not": {
+      "pattern": "(password|passwd|secret|token|(^|[_-])pin($|[_-])|api[_-]?key|private[_-]?key|account[_-]?number|card[_-]?number|routing|passport|ssn|social[_-]?security)"
+    }
+  }
+}

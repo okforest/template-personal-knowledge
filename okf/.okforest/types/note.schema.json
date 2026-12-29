@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Note",
+  "description": "Anything worth remembering that fits no other type.",
+  "type": "object",
+  "properties": {},
+  "propertyNames": {
+    "not": {
+      "pattern": "(password|passwd|secret|token|(^|[_-])pin($|[_-])|api[_-]?key|private[_-]?key|account[_-]?number|card[_-]?number|routing|passport|ssn|social[_-]?security)"
+    }
+  }
+}

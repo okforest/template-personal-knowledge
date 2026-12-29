@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Home Item",
+  "description": "Something at home worth keeping track of: an appliance, a car, a boiler.",
+  "type": "object",
+  "properties": {
+    "x-brand": {
+      "type": "string",
+      "description": "Who makes it."
+    },
+    "x-model": {
+      "type": "string",
+      "description": "Its model name or number, usually on a sticker on the back or inside the door."
+    },
+    "x-serial-number": {
+      "type": "string",
+      "description": "Its serial number, which repairs and warranties often ask for."
+    },
+    "x-bought": {
+      "type": "string",
+      "format": "date",
+      "description": "The day I bought it, e.g. 2026-05-14."
+    },
+    "x-warranty-until": {
+      "type": "string",
+      "format": "date",
+      "description": "The day its warranty ends, e.g. 2028-05-14."
+    }
+  },
+  "propertyNames": {
+    "not": {
+      "pattern": "(password|passwd|secret|token|(^|[_-])pin($|[_-])|api[_-]?key|private[_-]?key|account[_-]?number|card[_-]?number|routing|passport|ssn|social[_-]?security)"
+    }
+  }
+}

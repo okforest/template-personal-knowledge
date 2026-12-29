@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://www.okforest.ai/schemas/settings.schema.json
+# OKForest's settings for these pages. Every setting is optional:
+# https://www.okforest.ai/docs/settings/
+name: My knowledge

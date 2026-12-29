@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recipe",
+  "description": "Something I cook, the way I like it.",
+  "type": "object",
+  "properties": {
+    "x-serves": {
+      "type": [
+        "string",
+        "integer"
+      ],
+      "description": "How many it feeds, e.g. 4, or 6 to 8."
+    },
+    "x-time": {
+      "type": "string",
+      "description": "How long it takes, e.g. 45 minutes."
+    }
+  },
+  "propertyNames": {
+    "not": {
+      "pattern": "(password|passwd|secret|token|(^|[_-])pin($|[_-])|api[_-]?key|private[_-]?key|account[_-]?number|card[_-]?number|routing|passport|ssn|social[_-]?security)"
+    }
+  }
+}
